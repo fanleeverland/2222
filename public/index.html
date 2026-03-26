@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猎头系统 MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Headhunter CRM</p>
+          <h1>猎头系统</h1>
+          <p class="sidebar-copy">从候选人资产沉淀到职位推进协同，先把顾问最核心的工作台搭起来。</p>
+        </div>
+        <nav class="nav-block">
+          <a href="#dashboard">经营看板</a>
+          <a href="#reminders">跟进提醒</a>
+          <a href="#candidates">候选人库</a>
+          <a href="#clients">客户管理</a>
+          <a href="#jobs">职位管理</a>
+          <a href="#pipeline">流程推进</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="hero" id="dashboard">
+          <div>
+            <p class="eyebrow">顾问工作台</p>
+            <h2>把候选人、客户、职位和流程推进放到一个界面里</h2>
+            <p class="hero-copy">
+              当前版本聚焦猎头业务的基础运营链路，并增加了搜索筛选、超期跟进提醒和数据导出能力。
+            </p>
+          </div>
+          <div class="hero-card">
+            <p>当前重点跟进</p>
+            <strong id="heroFocus">加载中...</strong>
+            <span id="heroSubline">正在汇总最新流程</span>
+            <button id="exportButton" type="button" class="ghost-button">导出当前数据</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">经营概览</p>
+              <h3>业务看板</h3>
+            </div>
+          </div>
+          <div class="metrics-grid" id="metricsGrid"></div>
+          <div class="stage-grid" id="stageGrid"></div>
+        </section>
+
+        <section class="section" id="reminders">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">催办视图</p>
+              <h3>跟进提醒</h3>
+            </div>
+          </div>
+          <form class="filter-bar" id="reminderFilterForm">
+            <input name="owner" placeholder="按负责人筛选，如 顾问A" />
+            <input name="days" type="number" min="1" value="3" placeholder="超期天数" />
+            <button type="submit">刷新提醒</button>
+          </form>
+          <div class="card-list" id="reminderList"></div>
+        </section>
+
+        <section class="section" id="candidates">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">人才资产</p>
+              <h3>候选人库</h3>
+            </div>
+          </div>
+          <form class="filter-bar" id="candidateFilterForm">
+            <input name="q" placeholder="搜索姓名 / 职位 / 技能" />
+            <input name="city" placeholder="城市" />
+            <input name="status" placeholder="状态" />
+            <button type="submit">搜索候选人</button>
+          </form>
+          <form class="form-grid" id="candidateForm">
+            <input name="name" placeholder="候选人姓名" required />
+            <input name="title" placeholder="当前职位" required />
+            <input name="phone" placeholder="手机号" />
+            <input name="email" placeholder="邮箱" />
+            <input name="experience" type="number" min="0" placeholder="经验年限" />
+            <input name="salaryExpected" placeholder="期望薪资" />
+            <input name="city" placeholder="所在城市" />
+            <input name="skills" placeholder="技能标签，逗号分隔" />
+            <input name="status" placeholder="状态，如可推荐/储备中" />
+            <textarea name="summary" placeholder="候选人简介"></textarea>
+            <button type="submit">新增候选人</button>
+          </form>
+          <div class="card-list" id="candidateList"></div>
+        </section>
+
+        <section class="section" id="clients">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">合作客户</p>
+              <h3>客户管理</h3>
+            </div>
+          </div>
+          <form class="form-grid compact" id="clientForm">
+            <input name="company" placeholder="公司名称" required />
+            <input name="contact" placeholder="联系人" />
+            <input name="phone" placeholder="联系电话" />
+            <input name="industry" placeholder="行业" />
+            <input name="level" placeholder="客户等级 A/B/C" />
+            <input name="activeJobs" type="number" min="0" placeholder="在招职位数" />
+            <textarea name="remark" placeholder="合作备注"></textarea>
+            <button type="submit">新增客户</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>公司</th>
+                  <th>联系人</th>
+                  <th>行业</th>
+                  <th>等级</th>
+                  <th>在招职位</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody id="clientTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="jobs">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">委托职位</p>
+              <h3>职位管理</h3>
+            </div>
+          </div>
+          <form class="filter-bar" id="jobFilterForm">
+            <input name="q" placeholder="搜索职位 / 客户 / 要求" />
+            <input name="city" placeholder="城市" />
+            <input name="status" placeholder="状态" />
+            <button type="submit">搜索职位</button>
+          </form>
+          <form class="form-grid compact" id="jobForm">
+            <input name="title" placeholder="职位名称" required />
+            <select name="clientId" id="jobClientSelect" required></select>
+            <input name="department" placeholder="所属部门" />
+            <input name="city" placeholder="工作城市" />
+            <input name="salaryRange" placeholder="薪资范围" />
+            <input name="urgency" placeholder="紧急程度" />
+            <input name="status" placeholder="职位状态" />
+            <textarea name="requirement" placeholder="职位要求"></textarea>
+            <button type="submit">新增职位</button>
+          </form>
+          <div class="card-list" id="jobList"></div>
+        </section>
+
+        <section class="section" id="pipeline">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">流程协同</p>
+              <h3>招聘流程看板</h3>
+            </div>
+          </div>
+          <form class="form-grid compact" id="applicationForm">
+            <select name="candidateId" id="applicationCandidateSelect" required></select>
+            <select name="jobId" id="applicationJobSelect" required></select>
+            <select name="stage" id="applicationStageSelect" required></select>
+            <input name="owner" placeholder="负责人" />
+            <textarea name="note" placeholder="推进备注"></textarea>
+            <button type="submit">新增流程记录</button>
+          </form>
+          <div class="pipeline-board" id="pipelineBoard"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="candidateCardTemplate">
+      <article class="info-card candidate-card">
+        <div class="card-topline">
+          <strong class="candidate-name"></strong>
+          <span class="pill status-pill"></span>
+        </div>
+        <p class="candidate-title"></p>
+        <p class="candidate-meta"></p>
+        <p class="candidate-skills"></p>
+        <p class="candidate-summary"></p>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

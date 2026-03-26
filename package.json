@@ -1,0 +1,9 @@
+{
+  "name": "headhunter-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A zero-dependency MVP for a headhunter management system.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
